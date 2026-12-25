@@ -1,0 +1,50 @@
+export const WAVES = [
+  {
+    num: 1,
+    title: 'الموجة 1 — بداية الاستراحة ☀️',
+    desc: '36 طالباً في 3 صفوف — أعد الطلاب الهاربين لصفوفهم الصحيحة!',
+    duration: 40,
+    noiseRate: 7.0,
+    studentSpeed: 82,
+    distractionChance: 0.35,
+    speedyChance: 0.05,
+    kitchenInterval: 16,
+    kitchenMaxCount: 1,
+    coffeeCooldown: 18,
+    principalEnabled: false,
+    principalChaosTrigger: 100,
+    principalCooldown: 25
+  },
+  {
+    num: 2,
+    title: 'الموجة 2 — ذروة الاستراحة 🔥',
+    desc: 'الطلاب أسرع ويتسللون للحمام والمطبخ — وانتبه من تفتيش المدير!',
+    duration: 45,
+    noiseRate: 9.8,
+    studentSpeed: 104,
+    distractionChance: 0.62,
+    speedyChance: 0.18,
+    kitchenInterval: 12,
+    kitchenMaxCount: 2,
+    coffeeCooldown: 15,
+    principalEnabled: true,
+    principalChaosTrigger: 52,
+    principalCooldown: 18
+  },
+  {
+    num: 3,
+    title: 'الموجة 3 — الدقيقة الأخيرة قبل الجرس! 🔔',
+    desc: 'سرعة أعلى ومفاجآت مستمرة في المطبخ! القهوة تتجدد بسرعة ☕',
+    duration: 50,
+    noiseRate: 12.8,
+    studentSpeed: 126,
+    distractionChance: 0.7,
+    speedyChance: 0.3,
+    kitchenInterval: 9,
+    kitchenMaxCount: 2,
+    coffeeCooldown: 10,
+    principalEnabled: true,
+    principalChaosTrigger: 42,
+    principalCooldown: 14
+  }
+];

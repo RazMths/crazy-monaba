@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>جنون المناوبة - لعبة المدرسة 2.5D</title>
+  <!-- Google Font: Cairo for clean, friendly Arabic typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <script type="module" crossorigin src="./assets/index-C01JkVMF.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-_ynpN-pZ.css">
+</head>
+<body>
+  <!-- Cartoon Side-View Intro Cutscene -->
+  <div id="cutscene-overlay">
+    <canvas id="cutscene-canvas"></canvas>
+    <button id="btn-skip-cutscene">تخطي المقدمة ⏭️</button>
+  </div>
+
+  <!-- Top HUD Bar -->
+  <div id="hud">
+    <div class="hud-section">
+      <div class="wave-pill" id="ui-wave">🌊 الموجة 1/3</div>
+      <div class="stat-box">
+        <span class="stat-label">مؤقت المناوبة</span>
+        <span class="stat-value" id="ui-timer">02:15</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">تقييم الهيبة</span>
+        <div class="bar-wrap">
+          <div class="bar-fill" id="ui-eval-bar" style="background:#10b981;"></div>
+        </div>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">مستوى الفوضى</span>
+        <div class="bar-wrap">
+          <div class="bar-fill" id="ui-chaos-bar" style="width:0%; background:#f59e0b;"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hud-section">
+      <div class="stat-box">
+        <span class="stat-label">أُعيدوا للصف</span>
+        <span class="stat-value" id="ui-returned" style="color:#60a5fa;">0</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">خلفك الآن</span>
+        <span class="stat-value" id="ui-carrying" style="color:#fbbf24;">0</span>
+      </div>
+      <button class="hud-btn" id="btn-mute">🔊 الصوت</button>
+      <button class="hud-btn" id="btn-pause" title="إيقاف مؤقت (Esc)">⏸️ إيقاف</button>
+    </div>
+  </div>
+
+  <!-- Start Modal: Interactive 3D Thunder Main Menu -->
+  <div id="start-overlay" class="overlay">
+    <div class="storm-flash"></div>
+    <div class="menu-3d-scene" id="menu-3d-scene">
+      <div class="menu-3d-card" id="menu-3d-card">
+        <div class="float-3d-prop prop-1">🔔</div>
+        <div class="float-3d-prop prop-2">🧲</div>
+        <div class="float-3d-prop prop-3">☕</div>
+        <div class="float-3d-prop prop-4">🏫</div>
+
+        <div class="thunder-title-wrap">
+          <svg class="bolt-icon" viewBox="0 0 36 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M21 2L4 27H17L13 46L32 20H19L21 2Z" fill="#FDE047" stroke="#0F172A" stroke-width="2.5" stroke-linejoin="round"/>
+          </svg>
+          <h1 class="thunder-title">جنون المناوبة</h1>
+          <svg class="bolt-icon left" viewBox="0 0 36 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M21 2L4 27H17L13 46L32 20H19L21 2Z" fill="#38BDF8" stroke="#0F172A" stroke-width="2.5" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <p class="menu-subtitle-3d">
+          سيطر على <strong>72 طالباً في 6 صفوف</strong> عبر <strong>طابقين</strong> خلال <strong>3 موجات</strong> مجنونة قبل رنين الجرس!
+          ادخل الغرف لتهدئة الضجة، أعد الهاربين من الممر والمطبخ، واحذر تفتيش المدير!
+        </p>
+
+        <div class="menu-diff-box">
+          <div class="diff-group">
+            <button class="diff-btn" data-diff="easy">🟢 سهل</button>
+            <button class="diff-btn active" data-diff="normal">🟡 متوسط</button>
+            <button class="diff-btn" data-diff="hard">🔴 صعب</button>
+          </div>
+          <div id="menu-diff-desc" class="menu-diff-desc">🟡 متوسط: الطابق الأول صعب، وأستاذ أحمد يلفلف في الطابق الثاني لكنه يحتاج مساعدتك!</div>
+        </div>
+
+        <div class="menu-3d-actions">
+          <button class="btn-play" id="btn-start">⚡ المرحلة 1: المناوبة!</button>
+          <button class="btn-level2" id="btn-start-assembly">🇯🇴 المرحلة 2: الطابور والسلام الملكي</button>
+          <button class="btn-level3" id="btn-open-lessons">📐 المرحلة 3: حصص الرياضيات</button>
+          <button class="btn-secondary-3d" id="btn-menu-settings">⚙️ الإعدادات</button>
+          <button class="btn-secondary-3d" id="btn-toggle-guide">📖 دليل اللعب</button>
+          <button class="btn-secondary-3d" id="btn-replay-cutscene">🎬 قصة البداية</button>
+          <button class="btn-secondary-3d" id="btn-menu-sound">🔊 الصوت: شغّال</button>
+        </div>
+
+        <div class="guide-drawer" id="guide-drawer">
+          <div class="tips-grid" style="margin-bottom:0;">
+            <div class="tip-item">
+              <span class="tip-icon" style="background:#3b82f6;">8</span>
+              <span><strong>الصف الثامن (أزرق):</strong> 12 طالباً في أعلى اليسار.</span>
+            </div>
+            <div class="tip-item">
+              <span class="tip-icon" style="background:#10b981;">9</span>
+              <span><strong>الصف التاسع (أخضر):</strong> 12 طالباً في أسفل اليمين.</span>
+            </div>
+            <div class="tip-item">
+              <span class="tip-icon" style="background:#f97316;">7</span>
+              <span><strong>الطابق 1:</strong> الخامس والسادس والسابع + <strong>المقصف (أ. يزن)</strong> والمستودع!</span>
+            </div>
+            <div class="tip-item">
+              <span class="tip-icon" style="background:#ef4444;">🍳</span>
+              <span><strong>مفاجأة المطبخ:</strong> طلاب يتسللون فجأة إلى المطبخ، أسرع لإعادتهم!</span>
+            </div>
+            <div class="tip-item">
+              <span class="tip-icon" style="background:#f59e0b;">🧲</span>
+              <span><strong>مغناطيس الهيبة:</strong> اقترب ليتبعوك، واضغط <kbd>Space</kbd> لتجاوز الصفوف الأخرى.</span>
+            </div>
+            <div class="tip-item">
+              <span class="tip-icon" style="background:#b45309;">☕</span>
+              <span><strong>غرفة المعلمين والمدير:</strong> خذ القهوة للسرعة، وادخل الصفوف لتهدئة الضجة!</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Alert -->
+  <div id="alert-toast">تنبيه!</div>
+
+  <!-- Wave Transition Banner -->
+  <div id="wave-banner">
+    <div class="wave-banner-card">
+      <h2 id="wb-title">🎉 الموجة 1</h2>
+      <p id="wb-sub">بداية الاستراحة — حافظ على هدوء الممر!</p>
+    </div>
+  </div>
+
+  <!-- Intro Bell & Blur Fade Overlay -->
+  <div id="intro-bell-overlay">
+    <div class="bell-stage">
+      <div class="bell-wave"></div>
+      <div class="bell-wave delay"></div>
+      <svg class="bell-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M32 8C21 8 15 16.5 15 28V39L10 46H54L49 39V28C49 16.5 43 8 32 8Z" fill="#FBBF24" stroke="#92400E" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M25 14C22 17 20.5 22 20.5 28" stroke="#FEF3C7" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="32" cy="8" r="3.5" fill="#D97706" stroke="#92400E" stroke-width="2.2"/>
+        <path d="M25 46C25 50.5 28.1 54 32 54C35.9 54 39 50.5 39 46" fill="#D97706" stroke="#92400E" stroke-width="3"/>
+      </svg>
+    </div>
+    <div class="bell-title">رنّ جرس الاستراحة!</div>
+    <div class="bell-sub">الموجة 1 — استعد لتنظيم الممر والصفوف</div>
+  </div>
+
+  <!-- Main Game Canvas -->
+  <div id="stage-wrap">
+    <canvas id="gameCanvas"></canvas>
+  </div>
+
+  <!-- Math Lessons Interactive Choices Bar -->
+  <div id="math-choices-bar" class="hidden"></div>
+
+  <!-- Desktop Controls Hint -->
+  <div id="controls-hint">
+    الحركة: <kbd>WASD</kbd> أو <kbd>الأسهم</kbd> &nbsp;|&nbsp;
+    إيقاف المغناطيس مؤقتاً: اضغط مطولاً <kbd>Space</kbd> &nbsp;|&nbsp;
+    يمكنك الدخول لكل الغرف عبر الأبواب! 🚪
+  </div>
+
+  <!-- Touch Controls -->
+  <div id="touch-controls">
+    <div id="joystick-base"><div id="joystick-knob"></div></div>
+    <button id="btn-touch-bypass">فك الجذب</button>
+  </div>
+
+  <!-- Interactive 3D Pause Menu -->
+  <div id="pause-overlay" class="overlay hidden">
+    <div class="storm-flash"></div>
+    <div class="menu-3d-scene">
+      <div class="menu-3d-card">
+        <div class="float-3d-prop prop-1">⏸️</div>
+        <div class="float-3d-prop prop-2">🔔</div>
+        <div class="float-3d-prop prop-3">☕</div>
+        <div class="float-3d-prop prop-4">🏫</div>
+
+        <div class="thunder-title-wrap">
+          <h1 class="thunder-title" style="font-size:clamp(30px, 5vw, 44px);">استراحة مؤقتة</h1>
+        </div>
+        <p class="menu-subtitle-3d">الطلاب بانتظارك في الممر! خذ نفساً عميقاً أو عدّل الإعدادات.</p>
+
+        <div class="menu-3d-actions">
+          <button class="btn-play" id="btn-resume">▶️ استئناف اللعب</button>
+          <button class="btn-secondary-3d" id="btn-pause-settings">⚙️ الإعدادات</button>
+          <button class="btn-secondary-3d" id="btn-pause-restart">🔄 إعادة الجولة</button>
+          <button class="btn-danger-3d" id="btn-pause-main">🏠 القائمة الرئيسية</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive 3D Settings Menu -->
+  <div id="settings-overlay" class="overlay hidden">
+    <div class="storm-flash"></div>
+    <div class="menu-3d-scene">
+      <div class="menu-3d-card">
+        <div class="float-3d-prop prop-1">⚙️</div>
+        <div class="float-3d-prop prop-2">🔊</div>
+        <div class="float-3d-prop prop-3">🧲</div>
+        <div class="float-3d-prop prop-4">⚡</div>
+
+        <div class="thunder-title-wrap">
+          <h1 class="thunder-title" style="font-size:clamp(28px, 4.8vw, 40px);">إعدادات اللعبة</h1>
+        </div>
+
+        <div class="settings-list">
+          <div class="setting-row">
+            <span>🔊 مستوى الصوت (<span id="set-vol-val">80%</span>)</span>
+            <input type="range" id="set-volume" class="setting-range" min="0" max="100" value="80" />
+          </div>
+          <div class="setting-row">
+            <span>🔥 مستوى الصعوبة</span>
+            <div class="diff-group">
+              <button class="diff-btn" data-diff="easy">سهل</button>
+              <button class="diff-btn active" data-diff="normal">متوسط</button>
+              <button class="diff-btn" data-diff="hard">صعب</button>
+            </div>
+          </div>
+          <div class="setting-row">
+            <span>🧲 إظهار دائرة المغناطيس</span>
+            <button class="toggle-pill on" id="set-aura">مفعّل</button>
+          </div>
+          <div class="setting-row">
+            <span>🎥 كاميرا وحركة 3D تفاعلية</span>
+            <button class="toggle-pill on" id="set-cam3d">مفعّل</button>
+          </div>
+          <div class="setting-row">
+            <span>⌨️ إظهار شريط التحكم السفلي</span>
+            <button class="toggle-pill on" id="set-hints">مفعّل</button>
+          </div>
+        </div>
+
+        <div class="menu-3d-actions" style="margin-bottom:0;">
+          <button class="btn-play" id="btn-settings-back">✅ حفظ ورجوع</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Math Lessons & Levels Selector Overlay -->
+  <div id="lessons-overlay" class="overlay hidden">
+    <div class="storm-flash"></div>
+    <div class="menu-3d-scene">
+      <div class="menu-3d-card" style="max-width:780px;">
+        <div class="thunder-title-wrap">
+          <h1 class="thunder-title" style="font-size:clamp(26px, 4.5vw, 38px);">📐 حصص الرياضيات (3 حصص × 3 مستويات)</h1>
+        </div>
+        <p class="menu-subtitle-3d">اختر الحصة والمستوى — كل حصة لها لعبة رياضيات خاصة!</p>
+        <div id="lessons-grid" class="lessons-grid"></div>
+        <div class="menu-3d-actions" style="margin-bottom:0;">
+          <button class="btn-secondary-3d" id="btn-lessons-back">🏠 العودة للقائمة الرئيسية</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-Screen Victory Fireworks & Confetti Canvas -->
+  <canvas id="victory-fx-canvas"></canvas>
+
+  <!-- End / Restart 3D Modal -->
+  <div id="end-overlay" class="overlay hidden">
+    <div class="storm-flash"></div>
+    <div class="victory-sunburst"></div>
+    <div class="menu-3d-scene">
+      <div class="menu-3d-card">
+        <div class="float-3d-prop prop-1">🏆</div>
+        <div class="float-3d-prop prop-2">🔔</div>
+        <div class="float-3d-prop prop-3">⭐</div>
+        <div class="float-3d-prop prop-4">🏫</div>
+
+        <div class="victory-hero-wrap" id="victory-hero-wrap">
+          <div class="victory-trophy" id="victory-trophy">🏆</div>
+          <div class="victory-stars" id="victory-stars">
+            <span class="v-star" data-star="1">⭐</span>
+            <span class="v-star" data-star="2">⭐</span>
+            <span class="v-star" data-star="3">⭐</span>
+          </div>
+        </div>
+
+        <div class="thunder-title-wrap">
+          <h1 class="thunder-title" id="end-title" style="font-size:clamp(26px, 4.6vw, 40px);">🎉 بطل المناوبة!</h1>
+        </div>
+        <p class="menu-subtitle-3d" id="end-sub">أنهيت الموجات الثلاث بنجاح ورنّ جرس الحصة التالية!</p>
+
+        <div class="summary-row" style="transform:translateZ(38px);">
+          <div class="summary-tile">
+            <strong id="sum-returned">0</strong>
+            <span>طالب أُعيد لمقعده</span>
+          </div>
+          <div class="summary-tile">
+            <strong id="sum-mixups">0</strong>
+            <span>أخطاء اختلاط</span>
+          </div>
+          <div class="summary-tile">
+            <strong id="sum-rank" style="color:#fde68a;">بطل المناوبة ⭐</strong>
+            <span>اللقب النهائي</span>
+          </div>
+        </div>
+
+        <div class="menu-3d-actions" style="margin-bottom:0;">
+          <button class="btn-play" id="btn-restart">🔄 العب مرة أخرى</button>
+          <button class="btn-level2" id="btn-next-assembly">🇯🇴 المرحلة 2: الطابور والسلام الملكي</button>
+          <button class="btn-secondary-3d" id="btn-end-main">🏠 القائمة الرئيسية</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
